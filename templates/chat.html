@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chat | ChatSphere</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/chat.css') }}">
+
+    <script src="https://cdn.socket.io/4.8.1/socket.io.min.js"></script>
+</head>
+
+<body>
+
+<div class="chat-container">
+
+    <div class="header">
+        <h2>💬 ChatSphere</h2>
+        <a href="/dashboard">Dashboard</a>
+    </div>
+
+    <div id="messages" class="messages">
+
+    </div>
+
+    <div class="send-box">
+
+        <input
+            type="text"
+            id="message"
+            placeholder="Type a message...">
+
+        <button onclick="sendMessage()">
+            Send
+        </button>
+
+    </div>
+
+</div>
+
+<script src="{{ url_for('static', filename='js/chat.js') }}"></script>
+
+</body>
+</html>

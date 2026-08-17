@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Dashboard | ChatSphere</title>
+
+    <!-- Dashboard CSS -->
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/dashboard.css') }}">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+</head>
+
+
+<body>
+
+<div class="dashboard">
+
+
+    <aside class="sidebar">
+
+        <!-- PROFILE -->
+
+        <div class="profile-section">
+
+            <!-- CSS Default Avatar -->
+            <div class="default-avatar">
+
+                <div class="avatar-head"></div>
+
+                <div class="avatar-body"></div>
+
+            </div>
+
+
+            <!-- User Name -->
+
+            <h2>
+                {{ user.fullname }}
+            </h2>
+
+
+            <!-- Online Status -->
+
+            <div class="online-status">
+
+                <span></span>
+
+                {{ user.status }}
+
+            </div>
+
+        </div>
+
+
+        <nav class="sidebar-menu">
+
+
+            <a href="{{ url_for('main.dashboard') }}"
+               class="menu-item active">
+
+                <i class="fa-solid fa-comments"></i>
+
+                <span>
+                    Chats
+                </span>
+
+            </a>
+
+            <a href="#"
+               class="menu-item">
+
+                <i class="fa-solid fa-user-group"></i>
+
+                <span>
+                    Friends
+                </span>
+
+            </a>
+
+
+            <a href="#"
+               class="menu-item">
+
+                <i class="fa-solid fa-gear"></i>
+
+                <span>
+                    Settings
+                </span>
+
+            </a>
+
+            <a href="{{ url_for('main.logout') }}"
+               class="menu-item logout">
+
+                <i class="fa-solid fa-right-from-bracket"></i>
+
+                <span>
+                    Logout
+                </span>
+
+            </a>
+
+        </nav>
+
+    </aside>
+
+
+
+    
+    <main class="main-content">
+
+
+        <!-- TOP SECTION -->
+
+        <div class="top-section">
+
+            <h1>
+                Welcome {{ user.fullname }}
+            </h1>
+
+            <p class="subtitle">
+                Connect with your friends and start chatting.
+            </p>
+
+        </div>
+
+
+        <div class="search-box">
+
+            <i class="fa-solid fa-magnifying-glass"></i>
+
+            <input
+                type="text"
+                id="userSearch"
+                placeholder="Search users...">
+
+        </div>
+
+
+
+        <section class="stats">
+
+
+            <!-- CHAT COUNT -->
+
+            <div class="stat-card">
+
+                <div class="stat-icon blue">
+
+                    <i class="fa-solid fa-comments"></i>
+
+                </div>
+
+                <div class="stat-info">
+
+                    <h3>
+                        0
+                    </h3>
+
+                    <p>
+                        Chats
+                    </p>
+
+                </div>
+
+            </div>
+
+
+
+           
+
+            <div class="stat-card">
+
+                <div class="stat-icon green">
+
+                    <i class="fa-solid fa-user-group"></i>
+
+                </div>
+
+                <div class="stat-info">
+
+                    <h3>
+                        0
+                    </h3>
+
+                    <p>
+                        Friends
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-icon purple">
+
+                    <i class="fa-solid fa-chart-column"></i>
+
+                </div>
+
+                <div class="stat-info">
+
+                    <h3>
+                        0
+                    </h3>
+
+                    <p>
+                        Messages
+                    </p>
+
+                </div>
+
+            </div>
+
+
+        </section>
+
+
+
+
+        <section class="status-card">
+
+            <div class="status-left">
+
+
+                <span class="status-dot"></span>
+
+
+                <div>
+
+                    <h3>
+                        Status
+                    </h3>
+
+                    <p>
+                        {{ user.status }}
+                    </p>
+
+                </div>
+
+
+            </div>
+
+        </section>
+
+
+        <section class="recent-card">
+
+
+            <h2>
+                Recent Chats
+            </h2>
+
+
+            <div class="empty-chat">
+
+
+                <!-- Empty Chat Icon -->
+
+                <div class="empty-icon">
+
+                    <i class="fa-solid fa-comment-dots"></i>
+
+                </div>
+
+
+                <h3>
+                    No Chats Yet
+                </h3>
+
+
+                <p>
+                    Start a new conversation.
+                </p>
+
+
+                <a href="#"
+                   class="start-chat-btn">
+
+                    <i class="fa-solid fa-plus"></i>
+
+                    Start Chat
+
+                </a>
+
+
+            </div>
+
+
+        </section>
+
+
+    </main>
+
+</div>
+
+
+
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+
+
+</body>
+
+</html>

@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ChatSphere</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+
+        <div class="logo">
+            <i class="fa-solid fa-comments"></i>
+            ChatSphere
+        </div>
+
+        <div class="nav-links">
+
+            <a href="{{ url_for('main.home') }}">
+                Home
+            </a>
+
+            <a href="{{ url_for('main.login') }}">
+                Login
+            </a>
+
+            <a href="{{ url_for('main.register') }}">
+                Register
+            </a>
+
+        </div>
+
+    </nav>
+
+
+    <section class="hero">
+
+        <div class="hero-content">
+
+            <div class="hero-icon">
+                <i class="fa-solid fa-comments"></i>
+            </div>
+
+            <h1>
+                Welcome to <span>ChatSphere</span>
+            </h1>
+
+            <p>
+                A secure Real-Time Chat platform built using
+                Flask, Socket.IO and SQLite.
+            </p>
+
+            <div class="hero-buttons">
+
+                <a href="{{ url_for('main.login') }}"
+                   class="btn primary">
+
+                    <i class="fa-solid fa-right-to-bracket"></i>
+
+                    Login
+
+                </a>
+
+                <a href="{{ url_for('main.register') }}"
+                   class="btn secondary">
+
+                    <i class="fa-solid fa-user-plus"></i>
+
+                    Create Account
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <section class="features">
+
+        <div class="feature-card">
+
+            <i class="fa-solid fa-bolt"></i>
+
+            <h3>Real-Time Chat</h3>
+
+            <p>
+                Send and receive messages instantly.
+            </p>
+
+        </div>
+
+
+        <div class="feature-card">
+
+            <i class="fa-solid fa-user-shield"></i>
+
+            <h3>Secure</h3>
+
+            <p>
+                Your account and messages are protected.
+            </p>
+
+        </div>
+
+
+        <div class="feature-card">
+
+            <i class="fa-solid fa-users"></i>
+
+            <h3>Connect</h3>
+
+            <p>
+                Connect and chat with your friends.
+            </p>
+
+        </div>
+
+    </section>
+    <footer>
+
+        <p>
+            © 2026 ChatSphere | Flask Real-Time Chat Application
+        </p>
+
+    </footer>
+
+</body>
+
+</html>

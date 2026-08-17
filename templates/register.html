@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Register | ChatSphere</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/register.css') }}">
+
+
+    <link
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+        rel="stylesheet">
+
+</head>
+
+
+<body>
+
+<div class="container">
+
+    <div class="register-box">
+
+
+
+        <h2>Create Account</h2>
+
+        <p>Join ChatSphere Today</p>
+
+
+        {% with messages = get_flashed_messages() %}
+
+            {% if messages %}
+
+                <div class="flash-message">
+
+                    {% for message in messages %}
+
+                        <p>{{ message }}</p>
+
+                    {% endfor %}
+
+                </div>
+
+            {% endif %}
+
+        {% endwith %}
+
+
+        <form
+            action="{{ url_for('main.register') }}"
+            method="POST"
+            enctype="multipart/form-data">
+
+
+            <div class="image-upload">
+
+
+                <label for="photo">
+
+                    <i class="fa-solid fa-camera"></i>
+
+                    Upload Photo
+
+                </label>
+
+            </div>
+
+
+            <div class="input-box">
+
+                <i class="fa-solid fa-user"></i>
+
+                <input
+                    type="text"
+                    name="fullname"
+                    placeholder="Full Name"
+                    autocomplete="name"
+                    required>
+
+            </div>
+
+
+            <div class="input-box">
+
+                <i class="fa-solid fa-at"></i>
+
+                <input
+                    type="text"
+                    name="username"
+                    placeholder="Username"
+                    autocomplete="username"
+                    required>
+
+            </div>
+
+
+
+            <div class="input-box">
+
+                <i class="fa-solid fa-envelope"></i>
+
+                <input
+                    type="email"
+                    name="email"
+                    placeholder="Email Address"
+                    autocomplete="email"
+                    required>
+
+            </div>
+
+
+            <div class="input-box">
+
+                <i class="fa-solid fa-phone"></i>
+
+                <input
+                    type="tel"
+                    name="phone"
+                    placeholder="Phone Number"
+                    autocomplete="tel">
+
+            </div>
+
+
+            <div class="input-box">
+
+                <i class="fa-solid fa-lock"></i>
+
+                <input
+                    type="password"
+                    id="password"
+                    name="password"
+                    placeholder="Password"
+                    autocomplete="new-password"
+                    required>
+
+
+                <i
+                    class="fa-solid fa-eye toggle"
+                    onclick="togglePassword('password')">
+                </i>
+
+            </div>
+
+
+            <div class="strength">
+
+                <div id="strength-bar"></div>
+
+            </div>
+
+
+            <div class="input-box">
+
+                <i class="fa-solid fa-lock"></i>
+
+                <input
+                    type="password"
+                    id="confirm"
+                    name="confirm"
+                    placeholder="Confirm Password"
+                    autocomplete="new-password"
+                    required>
+
+
+                <i
+                    class="fa-solid fa-eye toggle"
+                    onclick="togglePassword('confirm')">
+                </i>
+
+            </div>
+
+            <button type="submit">
+
+                <i class="fa-solid fa-user-plus"></i>
+
+                Create Account
+
+            </button>
+
+
+        </form>
+
+        <div class="bottom">
+
+            Already have an account?
+
+            <a href="{{ url_for('main.login') }}">
+                Login
+            </a>
+        </div>
+    </div>
+
+</div>
+
+<script
+    src="{{ url_for('static', filename='js/register.js') }}">
+</script>
+
+
+</body>
+
+</html>
